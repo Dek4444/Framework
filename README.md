@@ -1,406 +1,114 @@
-# Clinic Management Backend
+<p align="center">
+  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
+</p>
 
-Backend aplikasi administrasi klinik yang dibangun menggunakan **NestJS**, **TypeScript**, **TypeORM**, dan **PostgreSQL**. Aplikasi ini digunakan untuk mengelola data pasien, dokter, departemen, janji temu, serta rekam kunjungan pasien.
+[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
+[circleci-url]: https://circleci.com/gh/nestjs/nest
 
-## 1. Fitur Utama
+  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
+    <p align="center">
+<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
+<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
+<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
+<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
+<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
+<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
+<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
+  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
+    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
+  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
+</p>
+  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
+  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-Aplikasi ini memiliki lima modul utama:
+## Description
 
-### 1. Patients
-Mengelola informasi pasien, meliputi:
-- Menambahkan data pasien.
-- Menampilkan seluruh data pasien.
-- Menampilkan detail pasien berdasarkan ID.
-- Memperbarui data pasien.
-- Menghapus data pasien (soft delete).
+[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
-### 2. Doctors
-Mengelola informasi dokter, meliputi:
-- Menambahkan data dokter.
-- Menampilkan seluruh data dokter.
-- Menampilkan detail dokter berdasarkan ID.
-- Memperbarui data dokter.
-- Menghapus data dokter (soft delete).
-- Mengatur status aktif dokter.
-- Menghubungkan dokter dengan departemen.
-
-### 3. Departments
-Mengelola departemen atau bagian layanan klinik, meliputi:
-- Menambahkan departemen.
-- Menampilkan seluruh departemen.
-- Menampilkan detail departemen.
-- Memperbarui informasi departemen.
-- Menghapus departemen (soft delete).
-- Menampilkan dokter berdasarkan departemen.
-
-### 4. Appointments
-Mengelola janji temu pasien dengan dokter, meliputi:
-- Membuat janji temu.
-- Menampilkan seluruh janji temu.
-- Menampilkan detail janji temu.
-- Memperbarui informasi janji temu.
-- Mengubah status janji temu.
-- Menghapus janji temu (soft delete).
-
-Status janji temu:
-- `pending` – Menunggu konfirmasi.
-- `confirmed` – Janji temu telah dikonfirmasi.
-- `completed` – Kunjungan telah selesai.
-- `cancelled` – Janji temu dibatalkan.
-
-### 5. Medical Records
-Mengelola catatan kunjungan pasien, meliputi:
-- Menambahkan rekam kunjungan.
-- Menampilkan seluruh rekam kunjungan.
-- Menampilkan detail rekam kunjungan.
-- Memperbarui rekam kunjungan.
-- Menghapus rekam kunjungan.
-
-Rekam kunjungan berisi:
-- Tanggal kunjungan.
-- Keluhan pasien.
-- Hasil pemeriksaan.
-- Catatan kunjungan.
-
-## 2. Teknologi yang Digunakan
-
-| Teknologi | Keterangan |
-|---|---|
-| Node.js | JavaScript Runtime |
-| NestJS | Backend Framework |
-| TypeScript | Bahasa pemrograman |
-| TypeORM | Object Relational Mapper |
-| PostgreSQL | Database |
-| class-validator | Validasi data |
-| class-transformer | Transformasi data |
-| @nestjs/config | Pengelolaan konfigurasi |
-| REST API | Komunikasi client dan server |
-
-## 3. Struktur Project
-
-```text
-clinic_management/
-├── src/
-│   ├── patients/
-│   │   ├── dto/
-│   │   ├── entities/
-│   │   ├── patients.controller.ts
-│   │   ├── patients.module.ts
-│   │   └── patients.service.ts
-│   │
-│   ├── doctors/
-│   │   ├── dto/
-│   │   ├── entities/
-│   │   ├── doctors.controller.ts
-│   │   ├── doctors.module.ts
-│   │   └── doctors.service.ts
-│   │
-│   ├── departments/
-│   │   ├── dto/
-│   │   ├── entities/
-│   │   ├── departments.controller.ts
-│   │   ├── departments.module.ts
-│   │   └── departments.service.ts
-│   │
-│   ├── appointments/
-│   │   ├── dto/
-│   │   ├── entities/
-│   │   ├── appointments.controller.ts
-│   │   ├── appointments.module.ts
-│   │   └── appointments.service.ts
-│   │
-│   ├── medical_records/
-│   │   ├── dto/
-│   │   ├── entities/
-│   │   ├── medical_records.controller.ts
-│   │   ├── medical_records.module.ts
-│   │   └── medical_records.service.ts
-│   │
-│   ├── interceptors/
-│   │   └── transform-response/
-│   │
-│   ├── app.controller.ts
-│   ├── app.module.ts
-│   ├── app.service.ts
-│   └── main.ts
-│
-├── test/
-├── .env
-├── package.json
-├── tsconfig.json
-└── README.md
-```
-
-## 4. Relasi Database
-
-Relasi antarentitas yang digunakan:
-
-1. **Departments – Doctors:** One-to-Many. Satu departemen dapat memiliki banyak dokter.
-2. **Patients – Appointments:** One-to-Many. Satu pasien dapat memiliki banyak janji temu.
-3. **Doctors – Appointments:** One-to-Many. Satu dokter dapat menangani banyak janji temu.
-4. **Appointments – Medical Records:** One-to-One. Satu janji temu dapat memiliki maksimal satu rekam kunjungan.
-
-## 5. Instalasi
-
-### Persyaratan
-Pastikan perangkat sudah memiliki:
-- Node.js dan npm.
-- PostgreSQL.
-- Git (opsional).
-- Postman untuk pengujian API.
-
-### Clone Repository
+## Project setup
 
 ```bash
-git clone <repository-url>
-cd clinic_management
+$ npm install
 ```
 
-### Install Dependencies
+## Compile and run the project
 
 ```bash
-npm install
+# development
+$ npm run start
+
+# watch mode
+$ npm run start:dev
+
+# production mode
+$ npm run start:prod
 ```
 
-### Install Dependencies Tambahan
+## Run tests
 
 ```bash
-npm install @nestjs/config pg
+# unit tests
+$ npm run test
+
+# e2e tests
+$ npm run test:e2e
+
+# test coverage
+$ npm run test:cov
 ```
 
-## 6. Konfigurasi Environment
+## Deployment
 
-Buat file `.env` pada direktori utama project.
+When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
 
-```env
-PORT=3000
-NODE_ENV=development
-
-DB_HOST=localhost
-DB_PORT=5435
-DB_USERNAME=root
-DB_PASSWORD=secret
-DB_DATABASE=clinic_db
-```
-
-Sesuaikan konfigurasi database dengan PostgreSQL yang digunakan.
-
-Buat database dengan nama:
-
-```sql
-CREATE DATABASE clinic_db;
-```
-
-## 7. Menjalankan Aplikasi
-
-### Development Mode
+If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
 
 ```bash
-npm run start:dev
+$ npm install -g @nestjs/mau
+$ mau deploy
 ```
 
-### Build Project
+With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
 
-```bash
-npm run build
-```
+## Observability
 
-### Production Mode
+In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
 
-```bash
-npm run start:prod
-```
+[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
 
-Jika aplikasi berhasil dijalankan, backend dapat diakses melalui:
+- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
+- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
+- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
+- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
+- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
+- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
+- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
+- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
 
-```text
-http://localhost:3000
-```
+## Resources
 
-## 8. API Endpoints
+Check out a few resources that may come in handy when working with NestJS:
 
-Base URL:
+- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
+- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
+- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
+- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
+- Auto-instrument your application with [NestJS Observer](https://observer.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
+- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
+- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
+- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
+- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
 
-```text
-http://localhost:3000
-```
+## Support
 
-### Patients
+Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
 
-| Method | Endpoint | Keterangan |
-|---|---|---|
-| POST | /patients | Menambahkan pasien |
-| GET | /patients | Menampilkan semua pasien |
-| GET | /patients/:id | Detail pasien |
-| PATCH | /patients/:id | Memperbarui pasien |
-| DELETE | /patients/:id | Menghapus pasien |
+## Stay in touch
 
-### Doctors
+- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
+- Website - [https://nestjs.com](https://nestjs.com/)
+- Twitter - [@nestframework](https://twitter.com/nestframework)
 
-| Method | Endpoint | Keterangan |
-|---|---|---|
-| POST | /doctors | Menambahkan dokter |
-| GET | /doctors | Menampilkan semua dokter |
-| GET | /doctors/:id | Detail dokter |
-| PATCH | /doctors/:id | Memperbarui dokter |
-| DELETE | /doctors/:id | Menghapus dokter |
+## License
 
-### Departments
-
-| Method | Endpoint | Keterangan |
-|---|---|---|
-| POST | /departments | Menambahkan departemen |
-| GET | /departments | Menampilkan semua departemen |
-| GET | /departments/:id | Detail departemen |
-| PATCH | /departments/:id | Memperbarui departemen |
-| DELETE | /departments/:id | Menghapus departemen |
-
-### Appointments
-
-| Method | Endpoint | Keterangan |
-|---|---|---|
-| POST | /appointments | Membuat janji temu |
-| GET | /appointments | Menampilkan semua janji temu |
-| GET | /appointments/:id | Detail janji temu |
-| PATCH | /appointments/:id | Memperbarui janji temu |
-| PATCH | /appointments/:id/status | Mengubah status |
-| DELETE | /appointments/:id | Menghapus janji temu |
-
-### Medical Records
-
-| Method | Endpoint | Keterangan |
-|---|---|---|
-| POST | /medical-records | Menambahkan rekam kunjungan |
-| GET | /medical-records | Menampilkan semua rekam kunjungan |
-| GET | /medical-records/:id | Detail rekam kunjungan |
-| PATCH | /medical-records/:id | Memperbarui rekam kunjungan |
-| DELETE | /medical-records/:id | Menghapus rekam kunjungan |
-
-## 9. Contoh Request API
-
-### Menambahkan Pasien
-
-**POST** `/patients`
-
-```json
-{
-  "fullName": "Andi Pratama",
-  "dateOfBirth": "2002-05-12",
-  "gender": "male",
-  "address": "Semarang",
-  "phone": "081234567890",
-  "email": "andi@example.com"
-}
-```
-
-### Menambahkan Departemen
-
-**POST** `/departments`
-
-```json
-{
-  "name": "Poli Umum",
-  "description": "Pelayanan kesehatan umum"
-}
-```
-
-### Menambahkan Dokter
-
-**POST** `/doctors`
-
-```json
-{
-  "fullName": "dr. Budi Santoso",
-  "specialization": "Dokter Umum",
-  "email": "budi@example.com",
-  "phone": "081234567891",
-  "licenseNumber": "SIP123456",
-  "departmentId": "UUID-DEPARTEMEN"
-}
-```
-
-### Membuat Janji Temu
-
-**POST** `/appointments`
-
-```json
-{
-  "patientId": "UUID-PASIEN",
-  "doctorId": "UUID-DOKTER",
-  "appointmentDate": "2026-12-15T09:00:00",
-  "reason": "Pemeriksaan rutin"
-}
-```
-
-### Mengubah Status Janji Temu
-
-**PATCH** `/appointments/:id/status`
-
-```json
-{
-  "status": "confirmed"
-}
-```
-
-### Menambahkan Rekam Kunjungan
-
-**POST** `/medical-records`
-
-```json
-{
-  "appointmentId": "UUID-JANJI-TEMU",
-  "visitDate": "2026-12-15T09:00:00",
-  "complaint": "Demam dan batuk",
-  "examination": "Pemeriksaan umum",
-  "notes": "Catatan kunjungan pasien"
-}
-```
-
-## 10. Validasi dan Penanganan Error
-
-Aplikasi menggunakan `ValidationPipe` dari NestJS dengan konfigurasi:
-
-- `whitelist`: Menghapus properti yang tidak memiliki decorator validasi.
-- `forbidNonWhitelisted`: Menolak request yang memiliki properti tidak dikenal.
-- `transform`: Mengubah data request sesuai tipe DTO.
-- Pesan validasi menggunakan bahasa Indonesia.
-
-Penanganan error menggunakan HTTP Exception dari NestJS, seperti:
-
-| Status Code | Keterangan |
-|---|---|
-| 200 | Permintaan berhasil |
-| 201 | Data berhasil dibuat |
-| 400 | Data atau permintaan tidak valid |
-| 404 | Data tidak ditemukan |
-| 409 | Terjadi konflik data |
-| 500 | Kesalahan server |
-
-## 11. Aturan Bisnis
-
-Beberapa aturan bisnis yang diterapkan:
-
-1. Setiap dokter harus terhubung dengan satu departemen.
-2. Setiap janji temu harus memiliki pasien dan dokter yang valid.
-3. Janji temu hanya dapat dibuat dengan dokter yang aktif.
-4. Tanggal janji temu harus lebih dari waktu sekarang.
-5. Janji temu yang sudah selesai atau dibatalkan tidak dapat diubah kembali melalui endpoint perubahan status.
-6. Satu janji temu hanya dapat memiliki satu rekam kunjungan.
-7. Janji temu yang dibatalkan tidak dapat memiliki rekam kunjungan.
-8. Ketika rekam kunjungan dibuat, status janji temu otomatis berubah menjadi `completed`.
-9. Data pasien, dokter, departemen, dan janji temu menggunakan mekanisme soft delete.
-10. Data rekam kunjungan tidak menggunakan soft delete.
-
-## 12. Catatan
-
-- Data pasien yang digunakan untuk pengujian merupakan data fiktif.
-- Aplikasi berfokus pada administrasi klinik.
-- Aplikasi tidak mencakup diagnosis klinis, resep elektronik, maupun integrasi layanan medis.
-- Konfigurasi `synchronize` hanya digunakan untuk pengembangan. Untuk production, gunakan migration TypeORM.
-- Pastikan database PostgreSQL sudah berjalan sebelum menjalankan aplikasi.
-
----
-
-**Clinic Management Backend**
-
-Built with NestJS, TypeScript, TypeORM, and PostgreSQL.
+Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).

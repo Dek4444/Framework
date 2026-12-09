@@ -1,14 +1,14 @@
 services:
   postgres-db:
     image: postgres:16-alpine
-    container_name: clinic-postgres-db
+    container_name: harkat_postgres
     restart: always
     environment:
       POSTGRES_USER: root
       POSTGRES_PASSWORD: secret
-      POSTGRES_DB: clinic_db
+      POSTGRES_DB: library
     ports:
-      - "5435:5432"
+      - "5432:5432"
     volumes:
       - postgres_data_volume:/var/lib/postgresql/data
 
